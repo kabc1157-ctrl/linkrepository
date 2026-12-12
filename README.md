@@ -14,14 +14,14 @@
 
 ### Google Sheets
 
-Google Cloud에서 Sheets API를 켠 뒤 서비스 계정을 만들고 JSON 키를 발급합니다. 새 Google Sheet의 이름이 `Links`인 탭을 만들고 서비스 계정 이메일에 편집 권한으로 공유합니다. 첫 행은 앱이 자동으로 생성합니다.
+Google Cloud에서 Sheets API를 켠 뒤 서비스 계정을 만들고 JSON 키를 발급합니다. [앱 전용 Google Sheet](https://docs.google.com/spreadsheets/d/1EkTRk_1Gdh8K4EZKMBrPAESx2OiPkkBGMfsUwecX-HI/edit)의 `Links` 탭이 준비되어 있습니다. 서비스 계정 이메일에 이 시트를 편집 권한으로 공유해야 합니다.
 
 | id | url | type | status | title | notionPageId | createdAt | updatedAt | error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ### Notion
 
-별도 Notion 데이터베이스를 만들고 Integration에 공유합니다. 속성 이름과 유형은 정확히 아래와 같아야 합니다.
+[앱 전용 Notion 데이터베이스](https://app.notion.com/p/434e78cebac6813c91d8cec38d331f63)가 준비되어 있습니다. Notion Integration에 이 데이터베이스를 공유해야 합니다. 속성 이름과 유형은 정확히 아래와 같아야 합니다.
 
 | 속성 | 유형 |
 | --- | --- |
@@ -39,7 +39,7 @@ Vercel 프로젝트의 Production 환경에 아래 값을 설정합니다. 키�
 - `GOOGLE_SHEET_TAB`: 탭 이름, 기본값 `Links`
 - `GOOGLE_SERVICE_ACCOUNT_JSON`: 서비스 계정 JSON 전체 또는 그 JSON의 Base64 값
 - `NOTION_TOKEN`: Notion Integration 토큰
-- `NOTION_DATABASE_ID`: 링크 전용 데이터베이스 ID
+- `NOTION_DATA_SOURCE_ID`: 링크 전용 데이터 소스 ID (`434e78ce-bac6-817e-84d7-000b878d2e7a`)
 - `APP_PASSWORD`: 웹앱 로그인 비밀번호
 - `SESSION_SECRET`: 세션 서명용 긴 무작위 문자열
 - `WORKFLOW_API_KEY`: n8n 전용 긴 무작위 문자열
