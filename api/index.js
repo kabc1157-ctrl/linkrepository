@@ -24,7 +24,7 @@ async function findNotion(id){const result=await notion('/databases/'+env('NOTIO
 async function saveSummary(row,title,summary){const existing=await findNotion(row.id);const properties={Name:{title:rich(title.slice(0,1900))},URL:{url:row.url},Summary:{rich_text:rich(summary)},'Link ID':{rich_text:rich(row.id)}};if(existing)return notion('/pages/'+existing.id,'PATCH',{properties});return notion('/pages','POST',{parent:{database_id:env('NOTION_DATABASE_ID')},properties})}
 async function page(id){const p=await notion('/pages/'+encodeURIComponent(id));return{summary:plain(p.properties?.Summary),memo:plain(p.properties?.Memo),notionUrl:p.url}}
 function find(all,id){const row=all.find(x=>x.id===id);if(!row)fail('링크를 찾을 수 없습니다.',404);return row}
-async function route(req,res){const u=new URL(req.url,'https://example.invalid'),path=u.pathname,method=req.method;
+async function route(req,res){const u=new URL(req.url,'https://example.invalid'),path=u.searchParams.get('route')?'/api/'+u.searchParams.get('route'):u.pathname,method=req.method;
 try{
 if(method!=='GET'&&req.headers.origin){const host=req.headers['x-forwarded-host']||req.headers.host;if(new URL(req.headers.origin).host!==host)fail('허용되지 않은 요청입니다.',403)}
 if(path==='/api/login'&&method==='POST'){const b=await body(req);if(!equal(b.password,env('APP_PASSWORD')))fail('비밀번호가 올바르지 않습니다.',401);const exp=String(Date.now()+30*86400000);const secure=(req.headers['x-forwarded-proto']==='https'||process.env.VERCEL)?'; Secure':'';return respond(res,200,{ok:true},{'Set-Cookie':'moa_session='+exp+'.'+sign(exp)+'; HttpOnly; SameSite=Lax; Path=/; Max-Age=2592000'+secure})}
